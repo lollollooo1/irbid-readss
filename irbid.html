@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع مبادرة إربد تقرأ</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #2c3e50; --purple: #6a1b9a; --blue: #2980b9; --bg: #f8f9fa; --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--bg); color: var(--primary); line-height: 1.6; }
+
+        .cover-photo { width: 100%; height: 350px; background: #fff; display: flex; justify-content: center; overflow: hidden; border-bottom: 5px solid var(--purple); }
+        .cover-photo img { width: 100%; height: 100%; object-fit: contain; }
+
+        nav { background: var(--white); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .nav-links a { text-decoration: none; color: var(--primary); margin: 0 10px; font-weight: 700; font-size: 0.9rem; }
+        .nav-links a.highlight-link { color: var(--purple); border-bottom: 2px solid var(--purple); }
+
+        .admin-login-btn { background: var(--purple); color: white; padding: 6px 15px; border-radius: 20px; cursor: pointer; font-size: 0.8rem; border: none; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+
+        /* لوحة التحكم */
+        #adminPanel { display: none; background: #fff; padding: 25px; border-radius: 15px; margin-bottom: 40px; border: 2px dashed var(--blue); }
+        .form-group { margin-bottom: 15px; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; }
+        
+        .file-upload-wrapper { border: 2px dotted #ccc; padding: 20px; text-align: center; border-radius: 8px; cursor: pointer; background: #fafafa; transition: 0.3s; }
+        .file-upload-wrapper:hover { border-color: var(--blue); background: #f0f7ff; }
+
+        .btn-publish { background: var(--blue); color: white; border: none; padding: 12px; width: 100%; border-radius: 8px; cursor: pointer; font-weight: bold; }
+
+        .section-title { text-align: center; color: var(--purple); margin-bottom: 30px; font-weight: 900; }
+        .info-card { background: white; padding: 25px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-right: 5px solid var(--blue); }
+
+        .events-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        @media (max-width: 768px) { .events-grid { grid-template-columns: 1fr; } .cover-photo { height: 200px; } }
+        .column { background: #fff; padding: 20px; border-radius: 15px; min-height: 300px; }
+        .column-h3 { border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 20px; color: var(--purple); text-align: center; }
+
+        .event-card { background: #fcfcfc; border: 1px solid #eee; border-radius: 10px; padding: 15px; margin-bottom: 15px; position: relative; }
+        .event-card img { width: 100%; max-height: 250px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; display: block; }
+        
+        .delete-btn { position: absolute; top: 10px; left: 10px; background: rgba(234, 67, 53, 0.9); color: white; border: none; width: 25px; height: 25px; border-radius: 50%; cursor: pointer; font-size: 0.7rem; display: none; align-items: center; justify-content: center; z-index: 5; }
+
+        .share-row { display: flex; gap: 10px; margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px; align-items: center; }
+        .share-btn { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; font-size: 0.9rem; }
+
+        .contact-wrap { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 30px; }
+        .contact-item { background: white; padding: 12px 25px; border-radius: 50px; display: flex; align-items: center; gap: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-decoration: none; color: inherit; font-weight: bold; }
+
+        footer { text-align: center; padding: 40px; background: #222; color: #fff; margin-top: 60px; }
+    </style>
+</head>
+<body>
+
+    <header class="cover-photo">
+        <img src="file:///C:/Users/LENOVO-I3-SLIM/Downloads/photo_2026-04-23_19-27-27.jpg" alt="غلاف إربد تقرأ">
+    </header>
+
+    <nav>
+        <div class="nav-links">
+            <a href="#about">من نحن</a>
+            <a href="#events">الفعاليات</a>
+            <a href="#up-col" class="highlight-link">شاركنا فعالياتنا القادمة</a>
+            <a href="#contact">تواصل معنا</a>
+        </div>
+        <button class="admin-login-btn" onclick="checkPassword()">دخول الإدارة</button>
+    </nav>
+
+    <div class="container">
+
+        <div id="adminPanel">
+            <h3 style="margin-bottom:15px; font-size: 1rem;">لوحة النشر (إدارة المبادرة)</h3>
+            <div class="form-group"><input type="text" id="pTitle" placeholder="عنوان الخبر أو الفعالية"></div>
+            <div class="form-group"><textarea id="pDesc" rows="2" placeholder="اكتب تفاصيل هنا..."></textarea></div>
+            
+            <div class="form-group">
+                <div class="file-upload-wrapper" onclick="document.getElementById('pImgFile').click()">
+                    <i class="fas fa-cloud-upload-alt" style="font-size: 2rem; color: var(--blue);"></i>
+                    <p id="fileLabel">اسحب الصورة هنا أو اضغط للتحميل من الجهاز</p>
+                    <input type="file" id="pImgFile" accept="image/*" style="display:none" onchange="updateFileName()">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <select id="pType">
+                    <option value="cur">فعاليتنا (أخبار مقامـة)</option>
+                    <option value="up">فعالياتنا القادمة (دعوات)</option>
+                </select>
+            </div>
+            <button class="btn-publish" onclick="addNewEvent()">نشر الفعالية الآن</button>
+        </div>
+
+        <section id="about">
+            <h2 class="section-title">من نحن</h2>
+            <div class="info-card">
+                <h3>"إربد تقرأ"</h3>
+                <p> مبادرة ثقافية اجتماعية شبابية آمنت منذ انطلاقتها عام 2017 برؤية من الأستاذ محمود علاونة بأن المعرفة هي الرافعة الحقيقية للتغيير.</p>
+            </div>
+            <div class="info-card" style="border-right-color: var(--purple);">
+                <h3>رؤيتنا</h3>
+                <p>نحو جيل قارئ، مبدع، ومتمكن يقود المشهد الثقافي والاجتماعي في الأردن انطلاقاً من إربد.</p>
+            </div>
+            <div class="info-card">
+                <h3>رسالتنا</h3>
+                <p>الاستثمار في طاقات الشباب عبر بيئة محفزة تجمع بين التعلم والابتكار، وتعزيز قيم القراءة والحوار النقدي.</p>
+            </div>
+            <div class="info-card" style="border-right-color: var(--purple);">
+                <h3>قيمنا</h3>
+                <p>التمكين الشبابي، العدالة المعرفية، الشغف والتميز، والمسؤولية المجتمعية بربط الثقافة بالفعل الاجتماعي.</p>
+            </div>
+        </section>
+
+        <hr style="margin: 40px 0; border: 0; border-top: 1px solid #eee;">
+
+        <section id="events">
+            <h2 class="section-title">مركز الفعاليات</h2>
+            <div class="events-grid">
+                <div class="column">
+                    <h3 class="column-h3"><i class="fas fa-bullhorn"></i> فعاليتنا</h3>
+                    <div id="curList"><p style="text-align:center; color:#999">لا يوجد أخبار حالياً</p></div>
+                </div>
+                <div class="column" id="up-col">
+                    <h3 class="column-h3"><i class="fas fa-calendar-alt"></i> فعالياتنا القادمة</h3>
+                    <div id="upList"><p style="text-align:center; color:#999">لا يوجد دعوات حالياً</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2 class="section-title">اتصل بنا</h2>
+            <div class="contact-wrap">
+                <a href="https://wa.me/962795583081" class="contact-item" target="_blank">
+                    <i class="fab fa-whatsapp" style="color:#25D366"></i> 00962795583081
+                </a>
+                <a href="https://www.facebook.com/share/1CoQMsvXz7/" class="contact-item" target="_blank">
+                    <i class="fab fa-facebook" style="color:#1877F2"></i> صفحة إربد تقرأ
+                </a>
+                <div class="contact-item">
+                    <i class="fas fa-envelope" style="color:#EA4335"></i> irbedreads@gmail.com
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer><p>جميع الحقوق محفوظة لمبادرة إربد تقرأ &copy; 2026</p></footer>
+
+    <script>
+        let isLoggedIn = false; // حالة تسجيل الدخول
+
+        function checkPassword() {
+            var pass = prompt("الرجاء إدخال رمز الدخول السري للإدارة:");
+            var panel = document.getElementById('adminPanel');
+            
+            if (pass === "Alawnh1970") {
+                isLoggedIn = true;
+                panel.style.display = (panel.style.display === 'block') ? 'none' : 'block';
+                // إظهار أزرار الحذف للمسؤول فقط
+                document.querySelectorAll('.delete-btn').forEach(btn => btn.style.display = 'flex');
+            } else {
+                isLoggedIn = false;
+                panel.style.display = 'none';
+                alert("الرمز السري خطأ! لا يمكنك النشر أو الحذف.");
+                document.querySelectorAll('.delete-btn').forEach(btn => btn.style.display = 'none');
+            }
+        }
+
+        function updateFileName() {
+            var file = document.getElementById('pImgFile').files[0];
+            if (file) { document.getElementById('fileLabel').innerText = "تم اختيار: " + file.name; }
+        }
+
+        function addNewEvent() {
+            if (!isLoggedIn) { alert("يجب تسجيل الدخول للإدارة أولاً!"); return; }
+            
+            var title = document.getElementById('pTitle').value;
+            var desc = document.getElementById('pDesc').value;
+            var type = document.getElementById('pType').value;
+            var fileInput = document.getElementById('pImgFile');
+
+            if(!title) { alert("أدخل العنوان"); return; }
+
+            if (fileInput.files && fileInput.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function(e) { createCard(title, desc, type, e.target.result); }
+                reader.readAsDataURL(fileInput.files[0]);
+            } else { createCard(title, desc, type, null); }
+        }
+
+        function createCard(title, desc, type, imgSource) {
+            var shareText = encodeURIComponent("مبادرة إربد تقرأ: " + title);
+            var imgHtml = imgSource ? `<img src="${imgSource}" alt="${title}">` : "";
+            var cardId = 'card-' + Date.now();
+
+            var card = `
+                <div class="event-card" id="${cardId}">
+                    <button class="delete-btn" style="display:flex" onclick="deleteCard('${cardId}')"><i class="fas fa-trash"></i></button>
+                    ${imgHtml}
+                    <h4>${title}</h4>
+                    <p style="font-size:0.85rem; color:#555">${desc}</p>
+                    <div class="share-row">
+                        <span style="font-size:0.7rem; color:#888; margin-left:5px;">مشاركة:</span>
+                        <a href="https://wa.me/?text=${shareText}" target="_blank" class="share-btn" style="background:#25D366"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.facebook.com/sharer/sharer.php?u=${window.location.href}" target="_blank" class="share-btn" style="background:#1877F2"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://t.me/share/url?url=${window.location.href}&text=${shareText}" target="_blank" class="share-btn" style="background:#0088cc"><i class="fab fa-telegram-plane"></i></a>
+                    </div>
+                </div>`;
+
+            var list = document.getElementById((type === 'cur') ? 'curList' : 'upList');
+            if(list.innerText.includes("لا يوجد")) list.innerHTML = "";
+            list.innerHTML = card + list.innerHTML;
+
+            alert("تم النشر بنجاح!");
+            document.getElementById('pTitle').value = "";
+            document.getElementById('pDesc').value = "";
+            document.getElementById('pImgFile').value = "";
+            document.getElementById('fileLabel').innerText = "اضغط للتحميل من الجهار";
+        }
+
+        function deleteCard(id) {
+            if (!isLoggedIn) { alert("عفواً، لا تملك صلاحية الحذف!"); return; }
+            if(confirm("هل أنت متأكد من حذف هذا المنشور؟")) {
+                document.getElementById(id).remove();
+            }
+        }
+    </script>
+</body>
+</html>
